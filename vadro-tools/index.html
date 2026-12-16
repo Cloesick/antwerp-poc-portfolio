@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Vadro Tools — Doe-het-zelf Keerbergen · Conceptvoorstel</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23e8a33d'/><text x='8' y='12' font-size='10' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23141710'>V</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
@@ -60,6 +61,17 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .cat b{font-family:'Outfit',sans-serif;font-size:15.5px;display:block}
 .cat span{color:var(--muted);font-size:13px}
 
+.catsearch{width:100%;max-width:560px;background:var(--panel);border:1px solid var(--line-strong);border-radius:10px;color:var(--text);padding:14px 18px;font-size:16px;font-family:inherit;margin-bottom:24px}
+.catsearch:focus{outline:none;border-color:var(--accent)}
+.fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.fiche{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.fiche .fnr{font-size:12px;color:var(--muted);letter-spacing:.5px}
+.fiche h4{font-size:16px;margin:4px 0 2px}
+.fiche .fbrand{color:var(--accent);font-size:13px;font-weight:600}
+.fiche .fspecs{color:var(--muted);font-size:13.5px;margin:10px 0;line-height:1.5}
+.fiche .frow{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.fiche .fprice{font-family:'Outfit',sans-serif;font-weight:700;font-size:17px}
+.catnote{color:var(--muted);font-size:14px;margin-top:22px;max-width:640px}
 .portal{background:var(--panel);border:1px solid var(--line-strong);border-radius:16px;overflow:hidden}
 .portal-top{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:var(--panel-raised);border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px}
 .portal-top b{font-family:'Outfit',sans-serif}
@@ -124,6 +136,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
   <div class="logo">VADRO <span>TOOLS</span></div>
   <div class="navlinks">
     <a href="#diensten">Diensten</a>
+    <a href="#catalogus">Catalogus</a>
     <a href="#assortiment">Assortiment</a>
     <a href="#portaal">Mijn Vadro</a>
     <a href="#verhaal">Ons verhaal</a>
@@ -169,6 +182,14 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
     <div class="cat"><b>Verf &amp; toebehoren</b><span>binnen en buiten</span></div>
     <div class="cat"><b>Ladders &amp; opbergen</b><span>veilig de hoogte in</span></div>
   </div>
+</div></section>
+
+<section id="catalogus"><div class="wrap">
+  <div class="sechead"><h2>Uw catalogus, eindelijk doorzoekbaar</h2>
+  <p>10.000 artikelen zitten vandaag in mappen, prijslijsten en het hoofd van de zaakvoerder. Saspire digitaliseert leveranciersfiches en prijslijsten automatisch tot artikelfiches zoals deze. Probeer: zoek op merk, artikelnummer of toepassing.</p></div>
+  <input id="catq" class="catsearch" placeholder="Zoek bv. 'makita', 'ketting', 'VT-1021' of 'slijpen'...">
+  <div id="catres" class="fiches"></div>
+  <p class="catnote">Demo met 8 fiches. In de echte versie: de volledige catalogus, gevoed door uw leveranciersdata, met voorraad uit uw kassasysteem. Dezelfde fiches voeden de chatbot en het klantportaal.</p>
 </div></section>
 
 <section id="portaal"><div class="wrap">
@@ -278,6 +299,26 @@ function staffLogin(){
   if(u==='demo'&&p==='demo'){document.getElementById('staffpanel').style.display='block'}
   else alert('Demo: gebruik demo / demo');
 }
+const CAT=[
+ {nr:"VT-1021",merk:"Makita",naam:"DHP486 accuboorschroefmachine 18V",specs:"130 Nm · 2 accu's 5.0Ah · koffer",prijs:"€ 289",stock:"Op voorraad (3)",tags:"boren accu makita boormachine"},
+ {nr:"VT-1187",merk:"Stihl",naam:"Zaagketting 3/8\" 1.3mm 50 schakels",specs:"Past op MS 170 t.e.m. MS 211",specs2:"",prijs:"€ 24,95",stock:"Op voorraad (8)",tags:"ketting kettingzaag stihl zagen"},
+ {nr:"VT-0834",merk:"Bosch",naam:"Slijpschijf metaal 125mm (10 st.)",specs:"2.5mm · voor haakse slijper",prijs:"€ 12,50",stock:"Op voorraad (24)",tags:"slijpen slijpschijf metaal bosch"},
+ {nr:"VT-1456",merk:"Knipex",naam:"Waterpomptang Cobra 250mm",specs:"Gripbereik 50mm · verchroomd",prijs:"€ 42",stock:"Op voorraad (5)",tags:"tang knipex handgereedschap"},
+ {nr:"VT-0912",merk:"Felco",naam:"Snoeischaar nr. 2",specs:"Tak tot 25mm · levenslang wisselstukken · wij slijpen ze ook",prijs:"€ 64",stock:"Op voorraad (4)",tags:"snoeien tuin schaar slijpen felco"},
+ {nr:"VT-1310",merk:"Soudal",naam:"Fix All High Tack 290ml wit",specs:"Lijmt en dicht · ook vochtig oppervlak",prijs:"€ 9,80",stock:"Op voorraad (31)",tags:"lijm kit soudal bevestiging"},
+ {nr:"VT-1502",merk:"Altrex",naam:"Ladder 3x9 sporten",specs:"Werkhoogte 6,25m · gecoat aluminium",prijs:"€ 184",stock:"Op bestelling (2 werkdagen)",tags:"ladder altrex hoogte"},
+ {nr:"VT-0677",merk:"Abus",naam:"Veiligheidscilinder 30/30 SKG**",specs:"Met certificaat · sleutels bij ons gedupliceerd",prijs:"€ 38",stock:"Op voorraad (6)",tags:"slot cilinder sleutel abus veiligheid"}
+];
+function renderCat(q){
+  const res=document.getElementById('catres');res.innerHTML='';
+  const f=q?CAT.filter(a=>(a.nr+' '+a.merk+' '+a.naam+' '+a.tags).toLowerCase().includes(q.toLowerCase())):CAT;
+  (f.length?f:[]).forEach(a=>{const d=document.createElement('div');d.className='fiche';
+    d.innerHTML='<div class="fnr">'+a.nr+'</div><div class="fbrand">'+a.merk+'</div><h4>'+a.naam+'</h4><div class="fspecs">'+a.specs+'</div><div class="frow"><span class="fprice">'+a.prijs+'</span><span class="pill '+(a.stock.startsWith('Op voorraad')?'ok':'busy')+'">'+a.stock+'</span></div>';
+    res.appendChild(d);});
+  if(!f.length)res.innerHTML='<p style="color:var(--muted)">Geen fiches gevonden. In de echte versie zoekt dit door alle 10.000 artikelen.</p>';
+}
+document.getElementById('catq').addEventListener('input',e=>renderCat(e.target.value));
+renderCat('');
 const QA_KLANT=[
   ["Wat zijn de openingsuren?","Maandag van 13:30 tot 18:00, dinsdag tot en met zaterdag van 9:00 tot 12:30 en van 13:30 tot 18:00. Zondag gesloten."],
   ["Wat kost messen slijpen?","Keukenmessen slijpen we vanaf een kleine vaste prijs per mes. Breng ze binnen of meld ze aan via Mijn Vadro, dan staat de prijs er meteen bij."],
